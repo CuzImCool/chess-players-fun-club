@@ -138,12 +138,13 @@
   line-height:1.5;
 }
 
+/* CLUB CODE - CLICK TO EXPAND */
 .cpf-rule {
   background:rgba(255,255,255,.65);
   border:1.5px solid #263247;
   border-radius:13px;
-  padding:11px;
   margin:10px 0;
+  overflow:hidden;
   transition:.2s;
 }
 
@@ -152,18 +153,50 @@
   transform:translateX(3px);
 }
 
-.cpf-rule-title {
+.cpf-rule-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:12px;
   font-size:13px;
   font-weight:1000;
-  margin-bottom:5px;
+  border:0;
+  background:transparent;
+  color:#263247;
+  width:100%;
+  text-align:left;
+  cursor:none!important;
+}
+
+.cpf-rule-toggle .cpf-rule-arrow {
+  font-size:15px;
+  transition:transform .25s;
+  flex-shrink:0;
+}
+
+.cpf-rule.open .cpf-rule-arrow {
+  transform:rotate(180deg);
 }
 
 .cpf-rule-text {
+  max-height:0;
+  overflow:hidden;
+  opacity:0;
+  padding:0 12px;
   font-size:12px;
   line-height:1.6;
   font-weight:600;
+  transition:max-height .3s ease,opacity .25s ease,padding .3s ease;
 }
 
+.cpf-rule.open .cpf-rule-text {
+  max-height:150px;
+  opacity:1;
+  padding:0 12px 13px;
+}
+
+/* LINKS */
 .cpf-link {
   display:flex;
   align-items:center;
@@ -692,7 +725,10 @@
     </div>
 
     <div class="cpf-rule">
-      <div class="cpf-rule-title">🤝 High Energy & Kindness</div>
+      <button class="cpf-rule-toggle" onclick="cpfToggleRule(this)">
+        <span>🤝 High Energy & Kindness</span>
+        <span class="cpf-rule-arrow">⌄</span>
+      </button>
       <div class="cpf-rule-text">
         Keep chat lively, fun, and 100% positive.
         No toxicity — just good vibes!
@@ -700,7 +736,10 @@
     </div>
 
     <div class="cpf-rule">
-      <div class="cpf-rule-title">♟️ Fair & Square</div>
+      <button class="cpf-rule-toggle" onclick="cpfToggleRule(this)">
+        <span>♟️ Fair & Square</span>
+        <span class="cpf-rule-arrow">⌄</span>
+      </button>
       <div class="cpf-rule-text">
         No engines! We play fair, win together,
         and learn from every game.
@@ -708,7 +747,10 @@
     </div>
 
     <div class="cpf-rule">
-      <div class="cpf-rule-title">🎮 Join the Action</div>
+      <button class="cpf-rule-toggle" onclick="cpfToggleRule(this)">
+        <span>🎮 Join the Action</span>
+        <span class="cpf-rule-arrow">⌄</span>
+      </button>
       <div class="cpf-rule-text">
         Jump into arena events, multi-club matches,
         and interactive forums!
@@ -955,6 +997,14 @@
     pencil.style.display = "none";
   });
 })();
+
+/* CLUB CODE - CLICK TO OPEN/CLOSE */
+function cpfToggleRule(button) {
+  var rule = button.closest(".cpf-rule");
+  if (!rule) return;
+
+  rule.classList.toggle("open");
+}
 
 /* TOOL MENU */
 function cpfToggleTools() {
@@ -1309,7 +1359,7 @@ function cpfLoadAvatar(username, avatarBox) {
         box.appendChild(label);
         box.appendChild(profileRow);
 
-        /* LOAD THE NEWEST MEMBER'S LIVE PFP */
+        /* LOAD THE NEWEST MEMBER’S LIVE PFP */
         cpfLoadAvatar(username, avatarBox);
 
         document.getElementById("cpf-member-status").textContent =
