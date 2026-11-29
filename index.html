@@ -1,5 +1,562 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chess Players Fun Club</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 12px 100px;
+  background: #e9e5dc;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #263247;
+}
+
+#cpf {
+  --ink: #263247;
+  --paper: #fff8e9;
+  --pattern: #e8d8b7;
+
+  max-width: 760px;
+  margin: 20px auto;
+  padding: 18px;
+  position: relative;
+  overflow: hidden;
+
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image: radial-gradient(var(--pattern) 1px, transparent 1px);
+  background-size: 18px 18px;
+
+  border: 3px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+#cpf, #cpf * {
+  box-sizing: border-box;
+}
+
+/* HEADER */
+
+.cpf-header {
+  position: relative;
+  text-align: center;
+  padding: 28px 15px 22px;
+  border: 2px solid var(--ink);
+  border-radius: 18px;
+  background: rgba(255,255,255,.55);
+  margin-bottom: 16px;
+}
+
+.cpf-topline {
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 5px;
+  opacity: .7;
+  margin-bottom: 10px;
+}
+
+.cpf-title {
+  font-size: clamp(30px, 7vw, 56px);
+  font-weight: 1000;
+  line-height: .95;
+  letter-spacing: -2px;
+  margin: 0;
+}
+
+.cpf-title span {
+  display: block;
+}
+
+.cpf-subtitle {
+  margin-top: 13px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.cpf-header:hover,
+.cpf-card:hover,
+.cpf-nav a:hover,
+.cpf-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 0 var(--ink);
+}
+
+.cpf-header,
+.cpf-card,
+.cpf-nav a,
+.cpf-button {
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+
+/* NAV */
+
+.cpf-nav {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.cpf-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 13px 5px;
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+
+/* CARDS */
+
+.cpf-card {
+  padding: 17px;
+  margin-bottom: 14px;
+  border: 2px solid var(--ink);
+  border-radius: 17px;
+  background: rgba(255,255,255,.62);
+}
+
+.cpf-card-title {
+  font-size: 12px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  padding-bottom: 11px;
+  margin-bottom: 12px;
+  border-bottom: 1px dashed var(--ink);
+}
+
+.cpf-member-count {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  padding: 10px 13px;
+  display: inline-block;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+
+/* NEWEST MEMBER */
+
+.cpf-newest-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.cpf-newest-profile {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.cpf-newest-avatar {
+  width: 66px;
+  height: 66px;
+  flex: 0 0 66px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: #e9d5b2;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 1000;
+  font-size: 23px;
+}
+
+.cpf-newest-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  position: absolute;
+  inset: 0;
+}
+
+.cpf-newest-name {
+  font-size: 19px;
+  font-weight: 1000;
+  word-break: break-word;
+}
+
+.cpf-newest-name a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.cpf-newest-name a:hover {
+  text-decoration: underline;
+}
+
+.cpf-newest-date {
+  margin-top: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  opacity: .75;
+}
+
+.cpf-status {
+  margin-top: 13px;
+  font-size: 10px;
+  opacity: .65;
+  line-height: 1.5;
+}
+
+/* EVENTS */
+
+.cpf-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cpf-event-item {
+  display: block;
+  padding: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  transition: .2s;
+}
+
+.cpf-event-item:hover {
+  background: #e8d8b7;
+  transform: translateX(3px);
+}
+
+.cpf-event-title {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.cpf-event-detail {
+  display: block;
+  font-size: 10px;
+  margin-top: 7px;
+  line-height: 1.5;
+  opacity: .7;
+}
+
+.cpf-event-note {
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 13px;
+  border: 1px dashed var(--ink);
+  border-radius: 12px;
+}
+
+.cpf-event-button {
+  display: block;
+  text-align: center;
+  text-decoration: none;
+  color: var(--paper);
+  background: var(--ink);
+  padding: 13px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  margin-top: 12px;
+  transition: .2s;
+}
+
+.cpf-event-button:hover {
+  opacity: .8;
+  transform: translateY(-2px);
+}
+
+/* FOOTER */
+
+.cpf-footer {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  padding: 15px 5px 5px;
+  opacity: .65;
+}
+
+/* FLOATING TOOLS */
+
+#cpf-tools-toggle {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 99999;
+
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 3px solid #263247;
+  background: #fff8e9;
+  color: #263247;
+
+  font-size: 23px;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 #263247;
+  transition: .2s;
+}
+
+#cpf-tools-toggle:hover {
+  transform: rotate(12deg) scale(1.08);
+}
+
+#cpf-tools-menu {
+  position: fixed;
+  right: 20px;
+  bottom: 85px;
+  z-index: 99998;
+
+  width: 190px;
+  padding: 10px;
+  border: 3px solid #263247;
+  border-radius: 17px;
+  background: #fff8e9;
+  box-shadow: 5px 5px 0 #263247;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: .2s;
+}
+
+#cpf-tools-menu.open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.cpf-tool-button {
+  border: 2px solid #263247;
+  border-radius: 10px;
+  background: #fff;
+  color: #263247;
+  padding: 11px;
+  font-weight: 900;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.cpf-tool-button:hover {
+  background: #263247;
+  color: #fff8e9;
+  transform: translateX(-3px);
+}
+
+/* PENCIL CURSOR */
+
+#cpf-pencil {
+  position: fixed;
+  z-index: 999999;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  font-size: 24px;
+  display: none;
+}
+
+/* CONFETTI */
+
+.cpf-confetti {
+  position: fixed;
+  top: -40px;
+  z-index: 999999;
+  pointer-events: none;
+  animation: cpfFall linear forwards;
+}
+
+@keyframes cpfFall {
+  0% {
+    transform: translateY(-5vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* SCANNER */
+
+#cpf-scanner {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 999999;
+  pointer-events: none;
+  background: #36a7ff;
+  box-shadow: 0 0 15px #36a7ff, 0 0 35px #36a7ff;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px 9px 90px;
+  }
+
+  #cpf {
+    padding: 10px;
+    border-radius: 17px;
+  }
+
+  .cpf-header {
+    padding: 22px 8px;
+  }
+
+  .cpf-card {
+    padding: 13px;
+  }
+
+  .cpf-nav {
+    gap: 6px;
+  }
+
+  .cpf-nav a {
+    font-size: 9px;
+    letter-spacing: 0;
+    padding: 12px 3px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="cpf">
+
+  <!-- HEADER -->
+  <header class="cpf-header">
+    <div class="cpf-topline">♟ THE CHESS COMMUNITY ♟</div>
+
+    <h1 class="cpf-title">
+      <span>CHESS</span>
+      <span>PLAYERS</span>
+      <span>FUN CLUB</span>
+    </h1>
+
+    <div class="cpf-subtitle">PLAY • CONNECT • HAVE FUN</div>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="cpf-nav">
+    <a href="https://www.chess.com/club/chess-players-fun-club"
+       target="_blank">🏠 CLUB</a>
+
+    <a href="https://www.chess.com/clubs/members/chess-players-fun-club"
+       target="_blank">👥 MEMBERS</a>
+
+    <a href="https://www.chess.com/clubs/events/chess-players-fun-club"
+       target="_blank">🏆 EVENTS</a>
+  </nav>
+
+  <!-- MEMBERS -->
+  <section class="cpf-card">
+    <div class="cpf-card-title">👥 CLUB MEMBERS</div>
+
+    <div class="cpf-member-count" id="cpf-member-count">
+      Loading members...
+    </div>
+
+    <div id="cpf-newest-member">
+      Loading newest member...
+    </div>
+
+    <div class="cpf-status" id="cpf-member-status">
+      Connecting to Chess.com...
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="cpf-card">
+    <div class="cpf-card-title">🎯 UPCOMING EVENTS</div>
+
+    <div class="cpf-event-list" id="cpf-event-list">
+      <div class="cpf-event-note">Checking for events...</div>
+    </div>
+
+    <div class="cpf-status" id="cpf-event-status">
+      Checking Chess.com...
+    </div>
+
+    <a class="cpf-event-button"
+       href="https://www.chess.com/clubs/events/chess-players-fun-club"
+       target="_blank" rel="noopener">
+      VIEW LIVE CLUB EVENTS ↗
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="cpf-footer">
+    ♟ CHESS • FRIENDS • FUN ♟
+  </footer>
+
+</div>
+
+<!-- PENCIL -->
+<div id="cpf-pencil">✏️</div>
+
+<!-- FLOATING TOOL BUTTON -->
+<button id="cpf-tools-toggle" onclick="cpfToggleTools()">🛠️</button>
+
+<!-- TOOL MENU -->
+<div id="cpf-tools-menu">
+
+  <button class="cpf-tool-button" onclick="cpfChangeBg()">
+    🎨 Change Background
+  </button>
+
+  <button class="cpf-tool-button" onclick="cpfCelebrate()">
+    🎉 Confetti
+  </button>
+
+  <button class="cpf-tool-button" onclick="cpfScan()">
+    🔎 Scanner
+  </button>
+
+  <button class="cpf-tool-button" onclick="cpfCopyLink(this)">
+    🔗 Copy Club Link
+  </button>
+
+  <button class="cpf-tool-button" onclick="cpfScrollTop()">
+    ⬆️ Scroll to Top
+  </button>
+
+  <button class="cpf-tool-button" onclick="cpfScrollBottom()">
+    ⬇️ Scroll to Bottom
+  </button>
+
+</div>
+
 <script>
+
 /* ✏️ PENCIL CURSOR */
 (function() {
   var pencil = document.getElementById("cpf-pencil");
@@ -22,6 +579,8 @@ function cpfToggleTools() {
   var menu = document.getElementById("cpf-tools-menu");
   var btn = document.getElementById("cpf-tools-toggle");
 
+  if (!menu || !btn) return;
+
   menu.classList.toggle("open");
   btn.innerHTML = menu.classList.contains("open") ? "✖️" : "🛠️";
 }
@@ -31,6 +590,7 @@ var cpfBgIndex = 0;
 
 function cpfChangeBg() {
   var club = document.getElementById("cpf");
+  if (!club) return;
 
   var presets = [
     ["#fff8e9","radial-gradient(#e8d8b7 1px,transparent 1px)","18px 18px"],
@@ -154,12 +714,7 @@ function cpfScrollBottom() {
   });
 }
 
-/* ==================================================
-   PROFILE PICTURE LOADER
-   ONLY THE NEWEST MEMBER GETS A PROFILE PICTURE.
-   OWNER + SUPER ADMINS ARE NOT FETCHED.
-================================================== */
-
+/* NEWEST MEMBER AVATAR */
 function cpfLoadAvatar(username, avatarBox) {
   var img = avatarBox.querySelector("img");
   var fallback = avatarBox.querySelector("span");
@@ -199,11 +754,7 @@ function cpfLoadAvatar(username, avatarBox) {
     });
 }
 
-/* ==================================================
-   LIVE NEWEST MEMBER
-   THIS IS THE ONLY PROFILE THAT LOADS A PFP.
-================================================== */
-
+/* LIVE NEWEST MEMBER */
 (function() {
   var clubName = "chess-players-fun-club";
   var apiUrl =
@@ -226,7 +777,6 @@ function cpfLoadAvatar(username, avatarBox) {
           .concat(data.monthly || [])
           .concat(data.all_time || []);
 
-        /* REMOVE DUPLICATES */
         var unique = {};
 
         allMembers.forEach(function(member) {
@@ -237,15 +787,17 @@ function cpfLoadAvatar(username, avatarBox) {
 
         var members = Object.values(unique);
 
-        /* SORT NEWEST FIRST */
         members.sort(function(a,b) {
           return Number(b.joined || 0) - Number(a.joined || 0);
         });
 
-        document.getElementById("cpf-member-count").textContent =
-          members.length + " MEMBERS";
-
+        var count = document.getElementById("cpf-member-count");
         var box = document.getElementById("cpf-newest-member");
+        var status = document.getElementById("cpf-member-status");
+
+        if (!count || !box || !status) return;
+
+        count.textContent = members.length + " MEMBERS";
 
         if (!members.length) {
           box.textContent = "No members were returned by the API.";
@@ -256,7 +808,6 @@ function cpfLoadAvatar(username, avatarBox) {
         var username = newest.username;
         var joined = newest.joined;
 
-        /* BUILD NEWEST MEMBER */
         box.innerHTML = "";
 
         var label = document.createElement("div");
@@ -289,8 +840,8 @@ function cpfLoadAvatar(username, avatarBox) {
         link.href =
           "https://www.chess.com/member/" +
           encodeURIComponent(username);
-
         link.textContent = username;
+
         name.appendChild(link);
 
         var date = document.createElement("div");
@@ -306,22 +857,22 @@ function cpfLoadAvatar(username, avatarBox) {
         box.appendChild(label);
         box.appendChild(profileRow);
 
-        /* THE ONLY PFP LOADING CALL */
         cpfLoadAvatar(username, avatarBox);
 
-        document.getElementById("cpf-member-status").textContent =
+        status.textContent =
           "✔ Member data refreshed · " +
           new Date().toLocaleTimeString();
       })
       .catch(function() {
-        document.getElementById("cpf-member-count").textContent =
-          "Members unavailable";
+        var count = document.getElementById("cpf-member-count");
+        var box = document.getElementById("cpf-newest-member");
+        var status = document.getElementById("cpf-member-status");
 
-        document.getElementById("cpf-newest-member").textContent =
-          "Could not load member data right now.";
-
-        document.getElementById("cpf-member-status").textContent =
-          "The member list will automatically try again.";
+        if (count) count.textContent = "Live data unavailable";
+        if (box) box.textContent =
+          "Chess.com did not allow member data to load here.";
+        if (status) status.textContent =
+          "The page itself is working. Member data will retry automatically.";
       });
   }
 
@@ -329,10 +880,7 @@ function cpfLoadAvatar(username, avatarBox) {
   setInterval(loadNewestMember, 300000);
 })();
 
-/* ==================================================
-   LIVE EVENTS
-================================================== */
-
+/* LIVE EVENTS */
 (function() {
   var eventsUrl =
     "https://www.chess.com/clubs/events/chess-players-fun-club";
@@ -340,12 +888,14 @@ function cpfLoadAvatar(username, avatarBox) {
   var list = document.getElementById("cpf-event-list");
   var status = document.getElementById("cpf-event-status");
 
+  if (!list || !status) return;
+
   function cleanText(text) {
     return (text || "").replace(/\s+/g," ").trim();
   }
 
   function loadEvents() {
-    fetch(eventsUrl, {credentials:"same-origin"})
+    fetch(eventsUrl)
       .then(function(response) {
         if (!response.ok) throw new Error("Events unavailable");
         return response.text();
@@ -370,45 +920,16 @@ function cpfLoadAvatar(username, avatarBox) {
           if (seen[fullUrl]) return;
           seen[fullUrl] = true;
 
-          var parent = anchor;
-          var details = "";
-
-          for (var level = 0; level < 4 && parent; level++) {
-            parent = parent.parentElement;
-            if (!parent) break;
-
-            var parentText = cleanText(
-              parent.innerText || parent.textContent
-            );
-
-            if (parentText &&
-                parentText.length > text.length &&
-                parentText.length < 240) {
-              details = parentText;
-              break;
-            }
-          }
-
           found.push({
             title:text,
-            url:fullUrl,
-            details:details
+            url:fullUrl
           });
         });
 
         list.innerHTML = "";
 
         if (!found.length) {
-          list.innerHTML =
-            '<div class="cpf-event-note">' +
-            'No upcoming event cards could be detected automatically.<br>' +
-            'Use the button below to see the live Chess.com events page.' +
-            '</div>';
-
-          status.textContent =
-            "The events page loaded, but its event cards could not be read.";
-
-          return;
+          throw new Error("No readable event cards");
         }
 
         found.slice(0,6).forEach(function(event) {
@@ -418,35 +939,38 @@ function cpfLoadAvatar(username, avatarBox) {
           card.target = "_blank";
           card.rel = "noopener";
 
-          card.innerHTML =
-            '<div class="cpf-event-title">🎯 ' +
-              event.title.replace(/</g,"&lt;").replace(/>/g,"&gt;") +
-            '</div>' +
-            (event.details ?
-              '<span class="cpf-event-detail">' +
-              event.details.replace(/</g,"&lt;").replace(/>/g,"&gt;") +
-              '</span>' : '') +
-            '<span class="cpf-event-detail">Click to open event ↗</span>';
+          var title = document.createElement("div");
+          title.className = "cpf-event-title";
+          title.textContent = "🎯 " + event.title;
 
+          var detail = document.createElement("span");
+          detail.className = "cpf-event-detail";
+          detail.textContent = "Click to open event ↗";
+
+          card.appendChild(title);
+          card.appendChild(detail);
           list.appendChild(card);
         });
 
         status.textContent =
-          "Events found on Chess.com · " +
-          new Date().toLocaleTimeString();
+          "Events loaded · " + new Date().toLocaleTimeString();
       })
       .catch(function() {
         list.innerHTML =
           '<div class="cpf-event-note">' +
-          'Chess.com did not allow the event list to load inside this sidebar.' +
+          'Chess.com blocks automatic event loading on some websites. ' +
+          'The live event button above still opens the actual event list.' +
           '</div>';
 
-        status.textContent =
-          "Open the live Events page below to see the actual events.";
+        status.textContent = "Automatic event loading unavailable.";
       });
   }
 
   loadEvents();
-  setInterval(loadEvents,300000);
+  setInterval(loadEvents, 300000);
 })();
+
 </script>
+
+</body>
+</html>
