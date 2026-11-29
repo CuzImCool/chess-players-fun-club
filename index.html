@@ -1,931 +1,9 @@
-<style>
-#cpf, #cpf * { box-sizing:border-box; }
-
-#cpf {
-  --ink:#263247;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  background-color:#fff8e9;
-  background-image:radial-gradient(#e8d8b7 1px,transparent 1px);
-  background-size:18px 18px;
-  border:3px solid #263247;
-  border-radius:24px;
-  padding:17px;
-  max-width:430px;
-  margin:18px auto;
-  box-shadow:6px 6px 0 #263247;
-  position:relative;
-  overflow:hidden;
-}
-
-/* ✏️ PENCIL CURSOR */
-#cpf, #cpf *, #cpf-tools, #cpf-tools * {
-  cursor:none !important;
-}
-
-#cpf-pencil {
-  position:fixed;
-  top:0;
-  left:0;
-  z-index:2147483647;
-  pointer-events:none;
-  font-size:27px;
-  line-height:1;
-  transform:translate(-3px,-3px) rotate(-25deg);
-  filter:drop-shadow(1px 2px 1px rgba(38,50,71,.25));
-  display:none;
-  will-change:transform;
-}
-
-.cpf-header {
-  text-align:center;
-  background:#dff1ff;
-  border:3px solid var(--ink);
-  border-radius:20px;
-  padding:23px 12px 19px;
-  box-shadow:4px 4px 0 var(--ink);
-  margin-bottom:19px;
-  transition:.25s;
-}
-
-.cpf-header:hover {
-  transform:rotate(-1deg) translateY(-3px);
-  box-shadow:7px 7px 0 var(--ink);
-}
-
-.cpf-header .top-label {
-  display:inline-block;
-  background:#263247;
-  color:white;
-  padding:6px 12px;
-  border-radius:20px;
-  font-size:10px;
-  font-weight:900;
-  letter-spacing:3px;
-  margin-bottom:12px;
-}
-
-.cpf-title {
-  font-size:31px;
-  font-weight:1000;
-  line-height:1.04;
-  letter-spacing:-1.5px;
-  color:#263247;
-  text-shadow:2px 2px 0 white;
-}
-
-.cpf-title span {
-  display:block;
-  color:#ff873b;
-  font-size:34px;
-}
-
-.cpf-subtitle {
-  font-size:12px;
-  font-weight:800;
-  margin-top:12px;
-  line-height:1.6;
-}
-
-.cpf-stars {
-  font-size:18px;
-  letter-spacing:5px;
-  margin-top:11px;
-}
-
-.cpf-heading {
-  display:flex;
-  align-items:center;
-  gap:8px;
-  font-size:15px;
-  font-weight:1000;
-  margin:0 0 12px;
-  color:#263247;
-}
-
-.cpf-heading .cpf-icon { font-size:21px; }
-
-.cpf-card {
-  border:2.5px solid #263247;
-  border-radius:18px;
-  padding:15px;
-  margin:16px 0;
-  box-shadow:4px 4px 0 #263247;
-  transition:transform .2s,box-shadow .2s;
-}
-
-.cpf-card:hover {
-  transform:translate(-2px,-4px);
-  box-shadow:7px 7px 0 #263247;
-}
-
-.cpf-motto { background:#ffe58a; }
-.cpf-rules { background:#d5f2c2; }
-.cpf-links { background:#e8ddff; }
-.cpf-events { background:#ffdfc3; }
-.cpf-stats { background:#dff1ff; }
-.cpf-members { background:#fff; }
-.cpf-staff { background:#c9f0e7; }
-
-.cpf-motto-text {
-  background:#fff8e9;
-  border:2px dashed #263247;
-  border-radius:13px;
-  padding:13px;
-  text-align:center;
-  font-weight:900;
-  font-size:16px;
-  line-height:1.5;
-}
-
-.cpf-rule {
-  background:rgba(255,255,255,.65);
-  border:1.5px solid #263247;
-  border-radius:13px;
-  padding:11px;
-  margin:10px 0;
-  transition:.2s;
-}
-
-.cpf-rule:hover {
-  background:#fff;
-  transform:translateX(3px);
-}
-
-.cpf-rule-title {
-  font-size:13px;
-  font-weight:1000;
-  margin-bottom:5px;
-}
-
-.cpf-rule-text {
-  font-size:12px;
-  line-height:1.6;
-  font-weight:600;
-}
-
-.cpf-link {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  text-decoration:none!important;
-  color:#263247!important;
-  font-size:12px;
-  font-weight:900;
-  background:#fff;
-  border:2px solid #263247;
-  border-radius:12px;
-  padding:11px 12px;
-  margin:8px 0;
-  box-shadow:2px 2px 0 #263247;
-  transition:.2s;
-}
-
-.cpf-link:hover {
-  background:#ffdf8c;
-  transform:translate(-2px,-2px);
-  box-shadow:4px 4px 0 #263247;
-}
-
-.cpf-link .arrow { font-size:16px; }
-
-.cpf-event-note {
-  border:2px dashed #263247;
-  border-radius:13px;
-  padding:14px;
-  background:#fff8e9;
-  text-align:center;
-  font-weight:800;
-  font-size:12px;
-  line-height:1.7;
-}
-
-/* REAL EVENTS */
-.cpf-event-list {
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-}
-
-.cpf-event-item {
-  display:block;
-  color:#263247!important;
-  text-decoration:none!important;
-  background:#fff;
-  border:2px solid #263247;
-  border-radius:13px;
-  padding:12px;
-  box-shadow:3px 3px 0 #263247;
-  transition:.2s;
-}
-
-.cpf-event-item:hover {
-  background:#ffe58a;
-  transform:translate(-2px,-3px);
-  box-shadow:5px 5px 0 #263247;
-}
-
-.cpf-event-title {
-  font-size:13px;
-  font-weight:1000;
-  line-height:1.4;
-}
-
-.cpf-event-detail {
-  display:block;
-  font-size:10px;
-  font-weight:700;
-  opacity:.7;
-  margin-top:5px;
-  line-height:1.5;
-}
-
-.cpf-event-status {
-  font-size:10px;
-  font-weight:800;
-  margin-top:10px;
-  opacity:.7;
-  line-height:1.5;
-}
-
-.cpf-stat {
-  background:white;
-  border:2px solid #263247;
-  border-radius:12px;
-  padding:11px;
-  margin:9px 0;
-  font-size:12px;
-  font-weight:800;
-}
-
-.cpf-progress {
-  height:15px;
-  border:2px solid #263247;
-  border-radius:20px;
-  overflow:hidden;
-  background:white;
-  margin-top:8px;
-}
-
-.cpf-progress-fill {
-  width:42%;
-  height:100%;
-  background:#ffab4c;
-  border-right:2px solid #263247;
-}
-
-/* NEWEST MEMBER */
-.cpf-newest-box {
-  background:#f1f7ff;
-  border:2px solid #263247;
-  border-radius:15px;
-  padding:14px;
-  transition:.2s;
-}
-
-.cpf-newest-box:hover {
-  background:#ffe58a;
-  transform:translateY(-2px);
-}
-
-.cpf-newest-label {
-  font-size:10px;
-  font-weight:1000;
-  letter-spacing:1.5px;
-  margin-bottom:9px;
-}
-
-.cpf-newest-profile {
-  display:flex;
-  align-items:center;
-  gap:11px;
-}
-
-.cpf-newest-avatar {
-  width:54px;
-  height:54px;
-  min-width:54px;
-  border:2px solid #263247;
-  border-radius:10px;
-  overflow:hidden;
-  background:#d9e8f7;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:25px;
-  font-weight:900;
-  box-shadow:2px 2px 0 #263247;
-}
-
-.cpf-newest-avatar img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:none;
-}
-
-.cpf-newest-name {
-  font-size:20px;
-  font-weight:1000;
-  line-height:1.3;
-  overflow-wrap:anywhere;
-}
-
-.cpf-newest-name a {
-  color:#263247!important;
-  text-decoration:none!important;
-}
-
-.cpf-newest-name a:hover {
-  text-decoration:underline!important;
-}
-
-.cpf-newest-date {
-  font-size:11px;
-  font-weight:700;
-  opacity:.7;
-  margin-top:7px;
-}
-
-#cpf-member-count {
-  display:inline-block;
-  background:#263247;
-  color:white;
-  padding:5px 9px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:900;
-  margin-bottom:12px;
-}
-
-#cpf-member-status {
-  font-size:10px;
-  font-weight:700;
-  opacity:.65;
-  margin-top:10px;
-  line-height:1.5;
-}
-
-/* STAFF */
-.cpf-staff-line {
-  padding:10px;
-  margin:8px 0;
-  border:1.5px solid #263247;
-  border-radius:12px;
-  background:white;
-  font-size:12px;
-  font-weight:700;
-  line-height:1.5;
-}
-
-/* CLUB OWNER CARD */
-.cpf-owner-card {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:11px;
-  margin:8px 0;
-  border:2px solid #263247;
-  border-radius:13px;
-  background:#fff;
-  box-shadow:2px 2px 0 #263247;
-  text-decoration:none!important;
-  color:#263247!important;
-  transition:.2s;
-}
-
-.cpf-owner-card:hover {
-  background:#ffe58a;
-  transform:translate(-2px,-3px);
-  box-shadow:5px 5px 0 #263247;
-}
-
-.cpf-owner-avatar {
-  width:54px;
-  height:54px;
-  min-width:54px;
-  border:2px solid #263247;
-  border-radius:10px;
-  overflow:hidden;
-  background:#e4edfa;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:22px;
-  font-weight:1000;
-}
-
-.cpf-owner-avatar img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:none;
-}
-
-.cpf-owner-info {
-  min-width:0;
-}
-
-.cpf-owner-label {
-  font-size:10px;
-  font-weight:1000;
-  text-transform:uppercase;
-  letter-spacing:1px;
-  margin-bottom:4px;
-}
-
-.cpf-owner-name {
-  font-size:15px;
-  font-weight:1000;
-  overflow-wrap:anywhere;
-}
-
-/* SUPER ADMIN SCROLL BOX */
-.cpf-admin-scroll {
-  max-height:265px;
-  overflow-y:auto;
-  overflow-x:hidden;
-  padding:3px 6px 8px 3px;
-  margin-top:7px;
-  scrollbar-width:thin;
-  scrollbar-color:#263247 #e8f5ef;
-  overscroll-behavior:contain;
-}
-
-.cpf-admin-scroll::-webkit-scrollbar {
-  width:7px;
-}
-
-.cpf-admin-scroll::-webkit-scrollbar-track {
-  background:#e8f5ef;
-  border-radius:10px;
-}
-
-.cpf-admin-scroll::-webkit-scrollbar-thumb {
-  background:#263247;
-  border-radius:10px;
-}
-
-.cpf-admin-card {
-  display:flex;
-  align-items:center;
-  gap:11px;
-  padding:10px;
-  margin:7px 2px 10px;
-  border:2px solid #263247;
-  border-radius:12px;
-  background:#fff;
-  box-shadow:2px 2px 0 #263247;
-  text-decoration:none!important;
-  color:#263247!important;
-  transition:transform .2s,box-shadow .2s,background .2s;
-}
-
-.cpf-admin-card:hover {
-  background:#ffe58a;
-  transform:translate(-2px,-2px);
-  box-shadow:5px 5px 0 #263247;
-}
-
-.cpf-admin-avatar {
-  width:46px;
-  height:46px;
-  min-width:46px;
-  border:2px solid #263247;
-  border-radius:9px;
-  overflow:hidden;
-  background:#e4edfa;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:19px;
-  font-weight:1000;
-}
-
-.cpf-admin-avatar img {
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:none;
-}
-
-.cpf-admin-info {
-  min-width:0;
-}
-
-.cpf-admin-name {
-  font-size:13px;
-  font-weight:1000;
-  overflow-wrap:anywhere;
-}
-
-.cpf-admin-caption {
-  font-size:9px;
-  font-weight:800;
-  opacity:.6;
-  margin-top:3px;
-  letter-spacing:1px;
-}
-
-.cpf-admin-scroll-hint {
-  text-align:center;
-  font-size:10px;
-  font-weight:900;
-  opacity:.65;
-  padding:4px 0 0;
-}
-
-.cpf-footer {
-  text-align:center;
-  padding:15px 7px 4px;
-  font-size:13px;
-  font-weight:1000;
-  line-height:1.8;
-}
-
-.cpf-footer small {
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  margin-top:7px;
-}
-
-/* FLOATING TOOLS */
-#cpf-tools {
-  position:fixed;
-  bottom:20px;
-  right:18px;
-  z-index:999999;
-  font-family:Arial,sans-serif;
-}
-
-#cpf-tools-toggle {
-  width:48px;
-  height:48px;
-  background:#ffe58a;
-  border:3px solid #263247;
-  border-radius:50%;
-  box-shadow:3px 3px 0 #263247;
-  font-size:21px;
-  cursor:none!important;
-  transition:.2s;
-}
-
-#cpf-tools-toggle:hover {
-  transform:rotate(-12deg) scale(1.1);
-  background:#ffb96d;
-}
-
-#cpf-tools-menu {
-  display:flex;
-  flex-direction:column;
-  gap:8px;
-  max-height:0;
-  opacity:0;
-  overflow:hidden;
-  pointer-events:none;
-  padding:0;
-  margin-bottom:10px;
-  transition:.3s;
-}
-
-#cpf-tools-menu.open {
-  max-height:450px;
-  opacity:1;
-  pointer-events:auto;
-}
-
-.cpf-tool {
-  background:#fff8e9;
-  border:2px solid #263247;
-  border-radius:13px;
-  box-shadow:3px 3px 0 #263247;
-  padding:10px 12px;
-  font-size:11px;
-  font-weight:1000;
-  cursor:none!important;
-  white-space:nowrap;
-  transition:.2s;
-}
-
-.cpf-tool:hover {
-  background:#dff1ff;
-  transform:translateX(-4px);
-}
-
-/* CONFETTI */
-.cpf-confetti {
-  position:fixed;
-  top:-30px;
-  z-index:9999999;
-  pointer-events:none;
-  animation:cpf-fall linear forwards;
-}
-
-@keyframes cpf-fall {
-  to {
-    transform:translateY(110vh) rotate(720deg);
-    opacity:0;
-  }
-}
-
-/* SCANNER */
-#cpf-scanner {
-  position:fixed;
-  left:0;
-  width:100%;
-  height:3px;
-  background:#38e6ff;
-  box-shadow:0 0 12px #38e6ff,0 0 30px #38e6ff;
-  z-index:9999999;
-  pointer-events:none;
-}
-
-@media(max-width:480px) {
-  #cpf {
-    padding:12px;
-    margin:10px 5px;
-    border-radius:19px;
-  }
-
-  .cpf-title { font-size:26px; }
-  .cpf-title span { font-size:30px; }
-  .cpf-card { padding:12px; }
-}
-</style>
-
-<!-- CLUB WEBSITE -->
-<div id="cpf">
-
-  <!-- HEADER -->
-  <div class="cpf-header">
-    <div class="top-label">WELCOME TO THE CLUB</div>
-    <div class="cpf-title">
-      CHESS PLAYERS
-      <span>FUN CLUB 🎉</span>
-    </div>
-    <div class="cpf-subtitle">
-      The most joyful and energetic chess community on Chess.com!
-    </div>
-    <div class="cpf-stars">⭐ ♟ ⭐ ♟ ⭐</div>
-  </div>
-
-  <!-- MOTTO -->
-  <div class="cpf-card cpf-motto">
-    <div class="cpf-heading">
-      <span class="cpf-icon">🚀</span>
-      FUN MOTTO OF THE WEEK
-    </div>
-    <div class="cpf-motto-text">
-      “Play with a smile, learn with a laugh,
-      and checkmate with style!”
-    </div>
-  </div>
-
-  <!-- RULES -->
-  <div class="cpf-card cpf-rules">
-    <div class="cpf-heading">
-      <span class="cpf-icon">📜</span>
-      CLUB CODE
-    </div>
-
-    <div class="cpf-rule">
-      <div class="cpf-rule-title">🤝 High Energy & Kindness</div>
-      <div class="cpf-rule-text">
-        Keep chat lively, fun, and 100% positive.
-        No toxicity — just good vibes!
-      </div>
-    </div>
-
-    <div class="cpf-rule">
-      <div class="cpf-rule-title">♟️ Fair & Square</div>
-      <div class="cpf-rule-text">
-        No engines! We play fair, win together,
-        and learn from every game.
-      </div>
-    </div>
-
-    <div class="cpf-rule">
-      <div class="cpf-rule-title">🎮 Join the Action</div>
-      <div class="cpf-rule-text">
-        Jump into arena events, multi-club matches,
-        and interactive forums!
-      </div>
-    </div>
-  </div>
-
-  <!-- QUICK LINKS -->
-  <div class="cpf-card cpf-links">
-    <div class="cpf-heading">
-      <span class="cpf-icon">🔗</span>
-      QUICK LINKS
-    </div>
-
-    <a class="cpf-link" href="/club/chess-players-fun-club">
-      <span>🏠 Club Home</span><span class="arrow">↗</span>
-    </a>
-
-    <a class="cpf-link" href="/club/chess-players-fun-club/news">
-      <span>📢 Announcements</span><span class="arrow">↗</span>
-    </a>
-
-    <a class="cpf-link" href="/clubs/forum/chess-players-fun-club">
-      <span>💬 Club Forums</span><span class="arrow">↗</span>
-    </a>
-
-    <a class="cpf-link" href="/clubs/members/chess-players-fun-club">
-      <span>👥 Members & Staff</span><span class="arrow">↗</span>
-    </a>
-
-    <a class="cpf-link" href="/clubs/matches/chess-players-fun-club">
-      <span>⚔️ Club Matches</span><span class="arrow">↗</span>
-    </a>
-  </div>
-
-  <!-- LIVE UPCOMING EVENTS -->
-  <div class="cpf-card cpf-events">
-    <div class="cpf-heading">
-      <span class="cpf-icon">🎪</span>
-      UPCOMING EVENTS
-    </div>
-
-    <div id="cpf-event-list" class="cpf-event-list">
-      <div class="cpf-event-note">Loading real club events...</div>
-    </div>
-
-    <div id="cpf-event-status" class="cpf-event-status">
-      Checking the club's live Events page...
-    </div>
-
-    <a class="cpf-link" target="_blank" rel="noopener"
-       href="https://www.chess.com/clubs/events/chess-players-fun-club">
-      <span>📅 Open All Club Events</span><span class="arrow">↗</span>
-    </a>
-  </div>
-
-  <!-- MILESTONES -->
-  <div class="cpf-card cpf-stats">
-    <div class="cpf-heading">
-      <span class="cpf-icon">🏆</span>
-      CLUB MILESTONES
-    </div>
-
-    <div class="cpf-stat">
-      👥 Fun Members Joined: 54 / 100 Friends
-      <div class="cpf-progress">
-        <div class="cpf-progress-fill"></div>
-      </div>
-    </div>
-
-    <div class="cpf-stat">⭐ Club Rank: Vibrant Tier</div>
-    <div class="cpf-stat">⚔️ Active Fun Matches: 2 Ongoing</div>
-  </div>
-
-  <!-- LIVE NEWEST MEMBER -->
-  <div class="cpf-card cpf-members">
-    <div class="cpf-heading">
-      <span class="cpf-icon">🆕</span>
-      NEWEST MEMBER
-    </div>
-
-    <div id="cpf-member-count">Loading members...</div>
-
-    <div id="cpf-newest-member" class="cpf-newest-box">
-      Loading newest member...
-    </div>
-
-    <div id="cpf-member-status">
-      Checking the live Chess.com club member API...
-    </div>
-  </div>
-
-  <!-- CLUB OWNER + SUPER ADMINS -->
-  <div class="cpf-card cpf-staff">
-    <div class="cpf-heading">
-      <span class="cpf-icon">🎖️</span>
-      FUN CAPTAINS
-    </div>
-
-    <!-- CLUB OWNER -->
-    <a class="cpf-owner-card"
-       href="https://www.chess.com/member/subhikshaprasath"
-       target="_blank"
-       rel="noopener noreferrer">
-
-      <div class="cpf-owner-avatar" id="cpf-owner-avatar">
-        <span>S</span>
-        <img alt="Club owner profile picture">
-      </div>
-
-      <div class="cpf-owner-info">
-        <div class="cpf-owner-label">👑 Club Owner</div>
-        <div class="cpf-owner-name">subhikshaprasath ↗</div>
-      </div>
-    </a>
-
-    <!-- SUPER ADMINS -->
-    <div class="cpf-staff-line">
-      <strong>⚡ SUPER ADMINS</strong>
-
-      <div class="cpf-admin-scroll" id="cpf-super-admins">
-
-        <a class="cpf-admin-card"
-           href="https://www.chess.com/member/tceric"
-           target="_blank" rel="noopener noreferrer"
-           data-cpf-admin="tceric">
-          <div class="cpf-admin-avatar">
-            <span>T</span>
-            <img alt="tceric profile picture">
-          </div>
-          <div class="cpf-admin-info">
-            <div class="cpf-admin-name">tceric ↗</div>
-            <div class="cpf-admin-caption">SUPER ADMIN</div>
-          </div>
-        </a>
-
-        <a class="cpf-admin-card"
-           href="https://www.chess.com/member/teddybeargambit64"
-           target="_blank" rel="noopener noreferrer"
-           data-cpf-admin="teddybeargambit64">
-          <div class="cpf-admin-avatar">
-            <span>T</span>
-            <img alt="teddybeargambit64 profile picture">
-          </div>
-          <div class="cpf-admin-info">
-            <div class="cpf-admin-name">teddybeargambit64 ↗</div>
-            <div class="cpf-admin-caption">SUPER ADMIN</div>
-          </div>
-        </a>
-
-        <a class="cpf-admin-card"
-           href="https://www.chess.com/member/simon_schaak"
-           target="_blank" rel="noopener noreferrer"
-           data-cpf-admin="simon_schaak">
-          <div class="cpf-admin-avatar">
-            <span>S</span>
-            <img alt="simon_schaak profile picture">
-          </div>
-          <div class="cpf-admin-info">
-            <div class="cpf-admin-name">simon_schaak ↗</div>
-            <div class="cpf-admin-caption">SUPER ADMIN</div>
-          </div>
-        </a>
-
-        <a class="cpf-admin-card"
-           href="https://www.chess.com/member/i-am-hawk"
-           target="_blank" rel="noopener noreferrer"
-           data-cpf-admin="i-am-hawk">
-          <div class="cpf-admin-avatar">
-            <span>I</span>
-            <img alt="i-am-hawk profile picture">
-          </div>
-          <div class="cpf-admin-info">
-            <div class="cpf-admin-name">i-am-hawk ↗</div>
-            <div class="cpf-admin-caption">SUPER ADMIN</div>
-          </div>
-        </a>
-
-      </div>
-
-      <div class="cpf-admin-scroll-hint">
-        ↕ SCROLL TO VIEW ALL SUPER ADMINS ↕
-      </div>
-    </div>
-
-    <div style="font-size:11px;font-weight:800;text-align:center;margin-top:12px;line-height:1.6;">
-      Got fresh event ideas? DM any of our super admins!
-    </div>
-  </div>
-
-  <!-- FOOTER -->
-  <div class="cpf-footer">
-    LET THE GAMES BEGIN! 🎉♟️
-    <small>PLAY · LAUGH · CHECKMATE</small>
-  </div>
-</div>
-
-<!-- FLOATING TOOLS -->
-<div id="cpf-tools">
-  <div id="cpf-tools-menu">
-    <button class="cpf-tool" onclick="cpfChangeBg()">🖼️ Change Background</button>
-    <button class="cpf-tool" onclick="cpfCelebrate()">🎉 Celebrate</button>
-    <button class="cpf-tool" onclick="cpfCopyLink(this)">🔗 Copy Club Link</button>
-    <button class="cpf-tool" onclick="cpfScan()">✨ Scanner</button>
-    <button class="cpf-tool" onclick="cpfScrollTop()">⬆️ Scroll Up</button>
-    <button class="cpf-tool" onclick="cpfScrollBottom()">⬇️ Scroll Down</button>
-  </div>
-
-  <button id="cpf-tools-toggle" onclick="cpfToggleTools()">🛠️</button>
-</div>
-
-<!-- ✏️ PENCIL THAT FOLLOWS THE MOUSE -->
-<div id="cpf-pencil">✏️</div>
 
 <script>
-/* ✏️ PENCIL CURSOR FOLLOW */
+/* ✏️ PENCIL CURSOR */
 (function() {
   var pencil = document.getElementById("cpf-pencil");
+  if (!pencil) return;
 
   document.addEventListener("mousemove", function(e) {
     pencil.style.display = "block";
@@ -937,26 +15,22 @@
   document.addEventListener("mouseleave", function() {
     pencil.style.display = "none";
   });
-
-  document.addEventListener("mouseenter", function() {
-    pencil.style.display = "block";
-  });
 })();
 
 /* TOOL MENU */
 function cpfToggleTools() {
-  var menu = document.getElementById('cpf-tools-menu');
-  var btn = document.getElementById('cpf-tools-toggle');
+  var menu = document.getElementById("cpf-tools-menu");
+  var btn = document.getElementById("cpf-tools-toggle");
 
-  menu.classList.toggle('open');
-  btn.innerHTML = menu.classList.contains('open') ? '✖️' : '🛠️';
+  menu.classList.toggle("open");
+  btn.innerHTML = menu.classList.contains("open") ? "✖️" : "🛠️";
 }
 
-/* CHANGE BACKGROUND - CYCLE PRESETS */
+/* BACKGROUND SWITCHER */
 var cpfBgIndex = 0;
 
 function cpfChangeBg() {
-  var club = document.getElementById('cpf');
+  var club = document.getElementById("cpf");
 
   var presets = [
     ["#fff8e9","radial-gradient(#e8d8b7 1px,transparent 1px)","18px 18px"],
@@ -984,6 +58,7 @@ function cpfCelebrate() {
     p.style.left = Math.random() * 100 + "vw";
     p.style.fontSize = (12 + Math.random() * 20) + "px";
     p.style.animationDuration = (2 + Math.random() * 3) + "s";
+
     document.body.appendChild(p);
 
     setTimeout(function(item) {
@@ -992,7 +67,7 @@ function cpfCelebrate() {
   }
 }
 
-/* COPY LINK */
+/* COPY CLUB LINK */
 function cpfCopyLink(btn) {
   var link = "https://www.chess.com/club/chess-players-fun-club";
   var old = btn.innerHTML;
@@ -1010,10 +85,12 @@ function cpfCopyLink(btn) {
     area.style.position = "fixed";
     area.style.opacity = "0";
     area.style.left = "-9999px";
+
     document.body.appendChild(area);
     area.select();
 
     var success = false;
+
     try {
       success = document.execCommand("copy");
     } catch(e) {}
@@ -1036,7 +113,7 @@ function cpfCopyLink(btn) {
   }
 }
 
-/* SCANNER - PREVENT DUPLICATES */
+/* SCANNER */
 var cpfScanTimer = null;
 
 function cpfScan() {
@@ -1048,6 +125,7 @@ function cpfScan() {
   var scan = document.createElement("div");
   scan.id = "cpf-scanner";
   scan.style.top = "0";
+
   document.body.appendChild(scan);
 
   var pos = 0;
@@ -1076,14 +154,18 @@ function cpfScrollBottom() {
   });
 }
 
-/* CHESS.COM PROFILE AVATAR LOADER */
+/* ==================================================
+   PROFILE PICTURE LOADER
+   ONLY THE NEWEST MEMBER GETS A PROFILE PICTURE.
+   OWNER + SUPER ADMINS ARE NOT FETCHED.
+================================================== */
+
 function cpfLoadAvatar(username, avatarBox) {
   var img = avatarBox.querySelector("img");
   var fallback = avatarBox.querySelector("span");
 
   if (!img || !fallback) return;
 
-  /* Chess.com profile API through a CORS proxy */
   var api =
     "https://api.allorigins.win/raw?url=" +
     encodeURIComponent(
@@ -1117,30 +199,15 @@ function cpfLoadAvatar(username, avatarBox) {
     });
 }
 
-/* LOAD CLUB OWNER PFP */
-(function() {
-  var box = document.getElementById("cpf-owner-avatar");
-  if (box) cpfLoadAvatar("subhikshaprasath", box);
-})();
+/* ==================================================
+   LIVE NEWEST MEMBER
+   THIS IS THE ONLY PROFILE THAT LOADS A PFP.
+================================================== */
 
-/* LOAD ALL SUPER ADMIN PFPS */
-(function() {
-  var cards = document.querySelectorAll("[data-cpf-admin]");
-
-  cards.forEach(function(card) {
-    var username = card.getAttribute("data-cpf-admin");
-    var avatar = card.querySelector(".cpf-admin-avatar");
-
-    if (username && avatar) {
-      cpfLoadAvatar(username, avatar);
-    }
-  });
-})();
-
-/* LIVE NEWEST MEMBER */
 (function() {
   var clubName = "chess-players-fun-club";
-  var apiUrl = "https://api.chess.com/pub/club/" + clubName + "/members";
+  var apiUrl =
+    "https://api.chess.com/pub/club/" + clubName + "/members";
 
   function formatDate(value) {
     if (!value) return "Join date unavailable";
@@ -1154,7 +221,6 @@ function cpfLoadAvatar(username, avatarBox) {
         return response.json();
       })
       .then(function(data) {
-        /* API RETURNS THREE GROUPS */
         var allMembers = []
           .concat(data.weekly || [])
           .concat(data.monthly || [])
@@ -1162,6 +228,7 @@ function cpfLoadAvatar(username, avatarBox) {
 
         /* REMOVE DUPLICATES */
         var unique = {};
+
         allMembers.forEach(function(member) {
           if (member && member.username) {
             unique[member.username.toLowerCase()] = member;
@@ -1189,7 +256,7 @@ function cpfLoadAvatar(username, avatarBox) {
         var username = newest.username;
         var joined = newest.joined;
 
-        /* BUILD NEWEST MEMBER BOX WITH LIVE PFP */
+        /* BUILD NEWEST MEMBER */
         box.innerHTML = "";
 
         var label = document.createElement("div");
@@ -1219,10 +286,11 @@ function cpfLoadAvatar(username, avatarBox) {
         var link = document.createElement("a");
         link.target = "_blank";
         link.rel = "noopener";
-        link.href = "https://www.chess.com/member/" +
+        link.href =
+          "https://www.chess.com/member/" +
           encodeURIComponent(username);
-        link.textContent = username;
 
+        link.textContent = username;
         name.appendChild(link);
 
         var date = document.createElement("div");
@@ -1238,11 +306,12 @@ function cpfLoadAvatar(username, avatarBox) {
         box.appendChild(label);
         box.appendChild(profileRow);
 
-        /* LOAD THE NEWEST MEMBER'S LIVE PFP */
+        /* THE ONLY PFP LOADING CALL */
         cpfLoadAvatar(username, avatarBox);
 
         document.getElementById("cpf-member-status").textContent =
-          "✔ Member data refreshed · " + new Date().toLocaleTimeString();
+          "✔ Member data refreshed · " +
+          new Date().toLocaleTimeString();
       })
       .catch(function() {
         document.getElementById("cpf-member-count").textContent =
@@ -1260,7 +329,10 @@ function cpfLoadAvatar(username, avatarBox) {
   setInterval(loadNewestMember, 300000);
 })();
 
-/* LIVE UPCOMING EVENTS — BEST-EFFORT PAGE SCRAPER */
+/* ==================================================
+   LIVE EVENTS
+================================================== */
+
 (function() {
   var eventsUrl =
     "https://www.chess.com/clubs/events/chess-players-fun-club";
@@ -1275,7 +347,7 @@ function cpfLoadAvatar(username, avatarBox) {
   function loadEvents() {
     fetch(eventsUrl, {credentials:"same-origin"})
       .then(function(response) {
-        if (!response.ok) throw new Error("Events page unavailable");
+        if (!response.ok) throw new Error("Events unavailable");
         return response.text();
       })
       .then(function(html) {
@@ -1305,9 +377,12 @@ function cpfLoadAvatar(username, avatarBox) {
             parent = parent.parentElement;
             if (!parent) break;
 
-            var parentText = cleanText(parent.innerText || parent.textContent);
+            var parentText = cleanText(
+              parent.innerText || parent.textContent
+            );
 
-            if (parentText && parentText.length > text.length &&
+            if (parentText &&
+                parentText.length > text.length &&
                 parentText.length < 240) {
               details = parentText;
               break;
@@ -1357,7 +432,8 @@ function cpfLoadAvatar(username, avatarBox) {
         });
 
         status.textContent =
-          "Events found on Chess.com · " + new Date().toLocaleTimeString();
+          "Events found on Chess.com · " +
+          new Date().toLocaleTimeString();
       })
       .catch(function() {
         list.innerHTML =
