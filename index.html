@@ -1,3 +1,265 @@
+<style>
+/* =========================
+   ✏️ CASUAL DOODLE CURSOR
+========================= */
+html, body, #chess-fun-club, #chess-fun-club * {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-42 16 16)'%3E%3Crect x='12' y='5' width='8' height='19' rx='2' fill='%23f6cf55' stroke='%233e3447' stroke-width='1.3'/%3E%3Crect x='12' y='5' width='8' height='4' rx='1' fill='%23f39aa9'/%3E%3Cpath d='M12 24 L16 30 L20 24 Z' fill='%23e9c6a6' stroke='%233e3447' stroke-width='1'/%3E%3Cpath d='M15 29 L16 30 L17 29 Z' fill='%233e3447'/%3E%3C/g%3E%3C/svg%3E") 2 2, auto !important;
+}
+
+/* =========================
+   PAGE LOOK
+========================= */
+html, body {
+  background: #f4f0fa !important;
+}
+
+/* =========================
+   MAIN CLUB CARD
+========================= */
+#chess-fun-club {
+  background: #fffdf9 !important;
+  border: 3px solid #c9b9ed !important;
+  border-radius: 28px !important;
+  padding: 24px !important;
+  max-width: 390px !important;
+  font-family: "Trebuchet MS", Arial, sans-serif !important;
+  box-shadow: 0 8px 0 #e6dcf6,
+              0 15px 35px rgba(105,78,151,.09) !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+/* Decorative corner doodles */
+#chess-fun-club::before {
+  content: "✦";
+  position: absolute;
+  top: 12px;
+  right: 17px;
+  color: #f0b95b;
+  font-size: 23px;
+  transform: rotate(12deg);
+  pointer-events: none;
+}
+
+#chess-fun-club::after {
+  content: "✿";
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  color: #c9b9ed;
+  font-size: 22px;
+  pointer-events: none;
+}
+
+/* =========================
+   HEADER
+========================= */
+#chess-fun-club h1 {
+  color: #493e60 !important;
+  font-size: 23px !important;
+  line-height: 1.4 !important;
+  letter-spacing: .3px !important;
+}
+
+#chess-fun-club h1 img {
+  vertical-align: middle;
+}
+
+#chess-fun-club p {
+  color: #827392 !important;
+}
+
+#chess-fun-club span {
+  letter-spacing: inherit;
+}
+
+/* =========================
+   ALL CARDS
+========================= */
+#chess-fun-club > div {
+  transition: transform .22s ease,
+              box-shadow .22s ease,
+              border-color .22s ease;
+}
+
+#chess-fun-club > div:hover {
+  transform: translateY(-3px) rotate(-.25deg) !important;
+  box-shadow: 0 7px 18px rgba(123,96,170,.10) !important;
+}
+
+/* Motto card */
+#chess-fun-club > div:nth-of-type(1) {
+  background: #f4efff !important;
+  border: 2px dashed #c5b2eb !important;
+  border-radius: 18px !important;
+}
+
+/* Club code */
+#chess-fun-club > div:nth-of-type(2) {
+  background: #fffaf0 !important;
+  border: 2px solid #f0dfbc !important;
+  border-radius: 18px !important;
+}
+
+/* Quick links */
+#chess-fun-club > div:nth-of-type(3) {
+  background: #55466f !important;
+  border: 2px solid #55466f !important;
+  border-radius: 18px !important;
+}
+
+#chess-fun-club > div:nth-of-type(3) a {
+  color: #f9df9c !important;
+  display: inline-block;
+  transition: color .2s, transform .2s;
+}
+
+#chess-fun-club > div:nth-of-type(3) a:hover {
+  color: #ffffff !important;
+  transform: translateX(4px);
+  text-decoration: underline !important;
+}
+
+/* Events */
+#chess-fun-club > div:nth-of-type(4) {
+  background: #f0f8f1 !important;
+  border: 2px solid #cde4d0 !important;
+  border-radius: 18px !important;
+}
+
+/* Milestones */
+#chess-fun-club > div:nth-of-type(5) {
+  background: #fff4f7 !important;
+  border: 2px solid #f0d1df !important;
+  border-radius: 18px !important;
+}
+
+/* Members */
+#chess-fun-club > div:nth-of-type(6) {
+  background: #f5f3ff !important;
+  border: 2px solid #d5c9f4 !important;
+  border-radius: 18px !important;
+}
+
+/* Staff */
+#chess-fun-club > div:nth-of-type(7) {
+  background: #fffaf0 !important;
+  border: 2px solid #ead9b8 !important;
+  border-radius: 18px !important;
+}
+
+/* =========================
+   CARD HEADINGS
+========================= */
+#chess-fun-club h3 {
+  letter-spacing: .3px !important;
+}
+
+#chess-fun-club > div > span {
+  color: #55466f !important;
+}
+
+/* =========================
+   MEMBER LIST
+========================= */
+#auto-member-list > div {
+  background: #fff !important;
+  border: 1px solid #ded5f5 !important;
+  border-radius: 12px !important;
+  padding: 10px !important;
+  transition: transform .18s ease,
+              border-color .18s ease,
+              background .18s ease;
+}
+
+#auto-member-list > div:hover {
+  background: #fffaf0 !important;
+  border-color: #e7c77f !important;
+  transform: translateX(4px) !important;
+}
+
+#auto-member-list a {
+  color: #564474 !important;
+}
+
+#auto-member-list a:hover {
+  color: #a27bce !important;
+  text-decoration: underline !important;
+}
+
+#auto-member-count {
+  color: #7962a7 !important;
+}
+
+#auto-member-updated {
+  color: #9a8ca8 !important;
+}
+
+/* =========================
+   MILESTONE BAR
+========================= */
+#chess-fun-club > div:nth-of-type(5) div[style*="height:14px"] {
+  background: #eadff7 !important;
+}
+
+#chess-fun-club > div:nth-of-type(5) div[style*="width:42%"] {
+  background: linear-gradient(90deg, #c1a7ed, #edb8cb) !important;
+}
+
+/* =========================
+   FOOTER
+========================= */
+#chess-fun-club > div:last-child {
+  padding: 12px 0 4px !important;
+}
+
+#chess-fun-club > div:last-child p {
+  color: #79648e !important;
+}
+
+/* =========================
+   FLOATING TOOLBAR
+========================= */
+.float-btn {
+  backdrop-filter: blur(10px);
+  transition: transform .2s ease,
+              background .2s ease,
+              box-shadow .2s ease,
+              border-color .2s ease !important;
+}
+
+.float-btn:hover {
+  transform: scale(1.09) rotate(-3deg) !important;
+  background: #68558d !important;
+  border-color: #c7b1f0 !important;
+  box-shadow: 0 0 16px rgba(182,157,232,.4) !important;
+}
+
+#toolsBtn:hover {
+  transform: scale(1.09) rotate(8deg) !important;
+}
+
+/* Menu panel */
+#collapsibleMenu {
+  box-shadow: 0 8px 25px rgba(0,0,0,.22);
+}
+
+/* =========================
+   SMALL SCREEN FIX
+========================= */
+@media (max-width: 480px) {
+  #chess-fun-club {
+    margin: 12px auto !important;
+    padding: 19px !important;
+    max-width: calc(100% - 18px) !important;
+  }
+
+  #chess-fun-club h1 {
+    font-size: 20px !important;
+  }
+}
+</style>
+
 <!-- FLOATING TOOLBAR -->
 <div style="position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:12px;z-index:99999;align-items:center;">
 
@@ -55,7 +317,7 @@ style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363
 </div>
 
 <!-- MAIN CONTAINER -->
-<div style="background-color:#fcfbfe;border:4px dashed #6c5ce7;border-radius:32px;padding:30px;font-family:'Comic Sans MS',sans-serif;max-width:380px;box-shadow:0 10px 25px rgba(108,92,231,.12);margin:20px auto;">
+<div id="chess-fun-club" style="background-color:#fcfbfe;border:4px dashed #6c5ce7;border-radius:32px;padding:30px;font-family:'Comic Sans MS',sans-serif;max-width:380px;box-shadow:0 10px 25px rgba(108,92,231,.12);margin:20px auto;">
 
 <!-- HEADER -->
 <div style="text-align:center;margin-bottom:25px;">
@@ -197,7 +459,6 @@ Let the games begin! 🎉♟️
   function formatDate(value) {
     if (!value) return "";
 
-    // Chess.com joined values are commonly Unix timestamps
     const date = new Date(Number(value) * 1000);
 
     if (isNaN(date.getTime())) {
@@ -218,7 +479,6 @@ Let the games begin! 🎉♟️
       const data = await response.json();
       const members = data.members || [];
 
-      // Sort newest joins first
       members.sort((a, b) => Number(b.joined || 0) - Number(a.joined || 0));
 
       count.textContent = "👥 Total Members: " + members.length;
@@ -230,7 +490,6 @@ Let the games begin! 🎉♟️
         return;
       }
 
-      // Show the 10 newest members
       members.slice(0, 10).forEach(function (member, index) {
         const username = member.username || "Unknown";
         const joinedDate = formatDate(member.joined);
@@ -280,7 +539,6 @@ Let the games begin! 🎉♟️
 
   loadMembers();
 
-  // Refresh every 5 minutes
   setInterval(loadMembers, 5 * 60 * 1000);
 })();
 </script>
