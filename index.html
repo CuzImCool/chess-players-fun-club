@@ -201,7 +201,7 @@
   line-height:1.7;
 }
 
-/* REAL EVENTS */
+/* EVENT LINK */
 .cpf-event-list {
   display:flex;
   flex-direction:column;
@@ -269,10 +269,11 @@
 }
 
 .cpf-progress-fill {
-  width:42%;
+  width:0%;
   height:100%;
   background:#ffab4c;
   border-right:2px solid #263247;
+  transition:width .7s ease;
 }
 
 /* NEWEST MEMBER */
@@ -722,49 +723,55 @@
       QUICK LINKS
     </div>
 
-    <a class="cpf-link" href="/club/chess-players-fun-club">
+    <a class="cpf-link"
+       href="https://www.chess.com/club/chess-players-fun-club">
       <span>🏠 Club Home</span><span class="arrow">↗</span>
     </a>
 
-    <a class="cpf-link" href="/club/chess-players-fun-club/news">
+    <a class="cpf-link"
+       href="https://www.chess.com/club/chess-players-fun-club/news">
       <span>📢 Announcements</span><span class="arrow">↗</span>
     </a>
 
-    <a class="cpf-link" href="/clubs/forum/chess-players-fun-club">
+    <a class="cpf-link"
+       href="https://www.chess.com/clubs/forum/chess-players-fun-club">
       <span>💬 Club Forums</span><span class="arrow">↗</span>
     </a>
 
-    <a class="cpf-link" href="/clubs/members/chess-players-fun-club">
+    <a class="cpf-link"
+       href="https://www.chess.com/clubs/members/chess-players-fun-club">
       <span>👥 Members & Staff</span><span class="arrow">↗</span>
     </a>
 
-    <a class="cpf-link" href="/clubs/matches/chess-players-fun-club">
+    <a class="cpf-link"
+       href="https://www.chess.com/clubs/matches/chess-players-fun-club">
       <span>⚔️ Club Matches</span><span class="arrow">↗</span>
     </a>
   </div>
 
-  <!-- LIVE UPCOMING EVENTS -->
+  <!-- UPCOMING EVENTS -->
   <div class="cpf-card cpf-events">
     <div class="cpf-heading">
       <span class="cpf-icon">🎪</span>
       UPCOMING EVENTS
     </div>
 
-    <div id="cpf-event-list" class="cpf-event-list">
-      <div class="cpf-event-note">Loading real club events...</div>
+    <div class="cpf-event-note">
+      🎯 Ready for some action?<br>
+      Check out all upcoming club tournaments,
+      matches, and events!
     </div>
 
-    <div id="cpf-event-status" class="cpf-event-status">
-      Checking the club's live Events page...
-    </div>
-
-    <a class="cpf-link" target="_blank" rel="noopener"
+    <a class="cpf-link"
+       target="_blank"
+       rel="noopener noreferrer"
        href="https://www.chess.com/clubs/events/chess-players-fun-club">
-      <span>📅 Open All Club Events</span><span class="arrow">↗</span>
+      <span>📅 OPEN ALL CLUB EVENTS</span>
+      <span class="arrow">↗</span>
     </a>
   </div>
 
-  <!-- MILESTONES -->
+  <!-- LIVE CLUB MILESTONES -->
   <div class="cpf-card cpf-stats">
     <div class="cpf-heading">
       <span class="cpf-icon">🏆</span>
@@ -772,14 +779,23 @@
     </div>
 
     <div class="cpf-stat">
-      👥 Fun Members Joined: 54 / 100 Friends
+      <div id="cpf-milestone-count">
+        👥 Members: Loading...
+      </div>
+
       <div class="cpf-progress">
-        <div class="cpf-progress-fill"></div>
+        <div class="cpf-progress-fill" id="cpf-progress-fill"></div>
+      </div>
+
+      <div id="cpf-milestone-detail"
+           style="font-size:10px;margin-top:7px;opacity:.7;">
+        Loading live club data...
       </div>
     </div>
 
-    <div class="cpf-stat">⭐ Club Rank: Vibrant Tier</div>
-    <div class="cpf-stat">⚔️ Active Fun Matches: 2 Ongoing</div>
+    <div class="cpf-stat">
+      ⚔️ Active Fun Matches: 2 Ongoing
+    </div>
   </div>
 
   <!-- LIVE NEWEST MEMBER -->
@@ -926,6 +942,7 @@
 /* ✏️ PENCIL CURSOR FOLLOW */
 (function() {
   var pencil = document.getElementById("cpf-pencil");
+  if (!pencil) return;
 
   document.addEventListener("mousemove", function(e) {
     pencil.style.display = "block";
@@ -937,16 +954,14 @@
   document.addEventListener("mouseleave", function() {
     pencil.style.display = "none";
   });
-
-  document.addEventListener("mouseenter", function() {
-    pencil.style.display = "block";
-  });
 })();
 
 /* TOOL MENU */
 function cpfToggleTools() {
   var menu = document.getElementById('cpf-tools-menu');
   var btn = document.getElementById('cpf-tools-toggle');
+
+  if (!menu || !btn) return;
 
   menu.classList.toggle('open');
   btn.innerHTML = menu.classList.contains('open') ? '✖️' : '🛠️';
@@ -957,6 +972,7 @@ var cpfBgIndex = 0;
 
 function cpfChangeBg() {
   var club = document.getElementById('cpf');
+  if (!club) return;
 
   var presets = [
     ["#fff8e9","radial-gradient(#e8d8b7 1px,transparent 1px)","18px 18px"],
@@ -1083,7 +1099,6 @@ function cpfLoadAvatar(username, avatarBox) {
 
   if (!img || !fallback) return;
 
-  /* Chess.com profile API through a CORS proxy */
   var api =
     "https://api.allorigins.win/raw?url=" +
     encodeURIComponent(
@@ -1135,6 +1150,62 @@ function cpfLoadAvatar(username, avatarBox) {
       cpfLoadAvatar(username, avatar);
     }
   });
+})();
+
+/* 🏆 LIVE CLUB MILESTONES */
+(function() {
+  var clubName = "chess-players-fun-club";
+  var goal = 100;
+
+  var countLabel = document.getElementById("cpf-milestone-count");
+  var fill = document.getElementById("cpf-progress-fill");
+  var detail = document.getElementById("cpf-milestone-detail");
+
+  if (!countLabel || !fill || !detail) return;
+
+  function loadMilestones() {
+    var api =
+      "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent(
+        "https://api.chess.com/pub/club/" + clubName
+      );
+
+    fetch(api)
+      .then(function(response) {
+        if (!response.ok) throw new Error("API unavailable");
+        return response.json();
+      })
+      .then(function(club) {
+        var total = Number(club.members_count);
+
+        if (!Number.isFinite(total)) {
+          throw new Error("Member count unavailable");
+        }
+
+        var percent = Math.min((total / goal) * 100, 100);
+        var remaining = Math.max(goal - total, 0);
+
+        countLabel.textContent =
+          "👥 Members: " + total + " / " + goal;
+
+        fill.style.width = percent + "%";
+
+        detail.textContent = total >= goal
+          ? "🎉 " + goal + " members milestone reached!"
+          : remaining + " more members to reach " + goal + "!";
+
+        detail.style.opacity = "1";
+        detail.style.fontWeight = "900";
+      })
+      .catch(function() {
+        countLabel.textContent = "👥 Member count unavailable";
+        detail.textContent =
+          "Live milestone data temporarily unavailable.";
+      });
+  }
+
+  loadMilestones();
+  setInterval(loadMilestones, 300000);
 })();
 
 /* LIVE NEWEST MEMBER */
@@ -1258,119 +1329,5 @@ function cpfLoadAvatar(username, avatarBox) {
 
   loadNewestMember();
   setInterval(loadNewestMember, 300000);
-})();
-
-/* LIVE UPCOMING EVENTS — BEST-EFFORT PAGE SCRAPER */
-(function() {
-  var eventsUrl =
-    "https://www.chess.com/clubs/events/chess-players-fun-club";
-
-  var list = document.getElementById("cpf-event-list");
-  var status = document.getElementById("cpf-event-status");
-
-  function cleanText(text) {
-    return (text || "").replace(/\s+/g," ").trim();
-  }
-
-  function loadEvents() {
-    fetch(eventsUrl, {credentials:"same-origin"})
-      .then(function(response) {
-        if (!response.ok) throw new Error("Events page unavailable");
-        return response.text();
-      })
-      .then(function(html) {
-        var doc = new DOMParser().parseFromString(html,"text/html");
-        var anchors = Array.from(doc.querySelectorAll("a[href]"));
-        var found = [];
-        var seen = {};
-
-        anchors.forEach(function(anchor) {
-          var href = anchor.getAttribute("href") || "";
-          var text = cleanText(anchor.innerText || anchor.textContent);
-
-          var looksLikeEvent =
-            /tournament|event|club-match|team-match/i.test(href);
-
-          if (!looksLikeEvent || !text || text.length < 3) return;
-
-          var fullUrl = new URL(href,eventsUrl).href;
-
-          if (seen[fullUrl]) return;
-          seen[fullUrl] = true;
-
-          var parent = anchor;
-          var details = "";
-
-          for (var level = 0; level < 4 && parent; level++) {
-            parent = parent.parentElement;
-            if (!parent) break;
-
-            var parentText = cleanText(parent.innerText || parent.textContent);
-
-            if (parentText && parentText.length > text.length &&
-                parentText.length < 240) {
-              details = parentText;
-              break;
-            }
-          }
-
-          found.push({
-            title:text,
-            url:fullUrl,
-            details:details
-          });
-        });
-
-        list.innerHTML = "";
-
-        if (!found.length) {
-          list.innerHTML =
-            '<div class="cpf-event-note">' +
-            'No upcoming event cards could be detected automatically.<br>' +
-            'Use the button below to see the live Chess.com events page.' +
-            '</div>';
-
-          status.textContent =
-            "The events page loaded, but its event cards could not be read.";
-
-          return;
-        }
-
-        found.slice(0,6).forEach(function(event) {
-          var card = document.createElement("a");
-          card.className = "cpf-event-item";
-          card.href = event.url;
-          card.target = "_blank";
-          card.rel = "noopener";
-
-          card.innerHTML =
-            '<div class="cpf-event-title">🎯 ' +
-              event.title.replace(/</g,"&lt;").replace(/>/g,"&gt;") +
-            '</div>' +
-            (event.details ?
-              '<span class="cpf-event-detail">' +
-              event.details.replace(/</g,"&lt;").replace(/>/g,"&gt;") +
-              '</span>' : '') +
-            '<span class="cpf-event-detail">Click to open event ↗</span>';
-
-          list.appendChild(card);
-        });
-
-        status.textContent =
-          "Events found on Chess.com · " + new Date().toLocaleTimeString();
-      })
-      .catch(function() {
-        list.innerHTML =
-          '<div class="cpf-event-note">' +
-          'Chess.com did not allow the event list to load inside this sidebar.' +
-          '</div>';
-
-        status.textContent =
-          "Open the live Events page below to see the actual events.";
-      });
-  }
-
-  loadEvents();
-  setInterval(loadEvents,300000);
 })();
 </script>
