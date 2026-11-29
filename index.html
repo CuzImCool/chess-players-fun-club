@@ -1,3 +1,4 @@
+
 <style>
 #cpf, #cpf * { box-sizing:border-box; }
 
@@ -18,8 +19,23 @@
   overflow:hidden;
 }
 
-#cpf, #cpf * {
-  cursor:url("https://cur.cursors-4u.net/cursors/cur-2/cur116.cur"),auto;
+/* ✏️ PENCIL CURSOR */
+#cpf, #cpf *, #cpf-tools, #cpf-tools * {
+  cursor:none !important;
+}
+
+#cpf-pencil {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:2147483647;
+  pointer-events:none;
+  font-size:27px;
+  line-height:1;
+  transform:translate(-3px,-3px) rotate(-25deg);
+  filter:drop-shadow(1px 2px 1px rgba(38,50,71,.25));
+  display:none;
+  will-change:transform;
 }
 
 .cpf-header {
@@ -374,7 +390,7 @@
   border-radius:50%;
   box-shadow:3px 3px 0 #263247;
   font-size:21px;
-  cursor:pointer!important;
+  cursor:none!important;
   transition:.2s;
 }
 
@@ -410,7 +426,7 @@
   padding:10px 12px;
   font-size:11px;
   font-weight:1000;
-  cursor:pointer!important;
+  cursor:none!important;
   white-space:nowrap;
   transition:.2s;
 }
@@ -647,39 +663,65 @@
     <button class="cpf-tool" onclick="cpfCelebrate()">🎉 Celebrate</button>
     <button class="cpf-tool" onclick="cpfCopyLink(this)">🔗 Copy Club Link</button>
     <button class="cpf-tool" onclick="cpfScan()">✨ Scanner</button>
-    <button class="cpf-tool" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️ Scroll Up</button>
-    <button class="cpf-tool" onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'})">⬇️ Scroll Down</button>
+    <button class="cpf-tool" onclick="cpfScrollTop()">⬆️ Scroll Up</button>
+    <button class="cpf-tool" onclick="cpfScrollBottom()">⬇️ Scroll Down</button>
   </div>
 
   <button id="cpf-tools-toggle" onclick="cpfToggleTools()">🛠️</button>
 </div>
 
+<!-- ✏️ PENCIL THAT FOLLOWS THE MOUSE -->
+<div id="cpf-pencil">✏️</div>
+
 <script>
+/* ✏️ PENCIL CURSOR FOLLOW */
+(function() {
+  var pencil = document.getElementById("cpf-pencil");
+
+  document.addEventListener("mousemove", function(e) {
+    pencil.style.display = "block";
+    pencil.style.transform =
+      "translate(" + (e.clientX + 5) + "px," +
+      (e.clientY + 9) + "px) rotate(-25deg)";
+  });
+
+  document.addEventListener("mouseleave", function() {
+    pencil.style.display = "none";
+  });
+
+  document.addEventListener("mouseenter", function() {
+    pencil.style.display = "block";
+  });
+})();
+
 /* TOOL MENU */
 function cpfToggleTools() {
   var menu = document.getElementById('cpf-tools-menu');
   var btn = document.getElementById('cpf-tools-toggle');
+
   menu.classList.toggle('open');
   btn.innerHTML = menu.classList.contains('open') ? '✖️' : '🛠️';
 }
 
-/* CHANGE BACKGROUND */
-function cpfChangeBg() {
-  var url = prompt("Paste a background image URL (leave blank to reset):");
-  if (url === null) return;
+/* CHANGE BACKGROUND - CYCLE PRESETS */
+var cpfBgIndex = 0;
 
+function cpfChangeBg() {
   var club = document.getElementById('cpf');
 
-  if (url.trim() === "") {
-    club.style.backgroundImage = "";
-    club.style.backgroundColor = "#fff8e9";
-  } else {
-    club.style.backgroundImage =
-      "linear-gradient(rgba(255,248,233,.88),rgba(255,248,233,.88)),url('" +
-      url.replace(/'/g,"") + "')";
-    club.style.backgroundSize = "cover";
-    club.style.backgroundPosition = "center";
-  }
+  var presets = [
+    ["#fff8e9","radial-gradient(#e8d8b7 1px,transparent 1px)","18px 18px"],
+    ["#eaf4ff","radial-gradient(#b9d8f4 1px,transparent 1px)","18px 18px"],
+    ["#fff0d9","radial-gradient(#d8b783 1px,transparent 1px)","20px 20px"],
+    ["#f0eaff","radial-gradient(#d0b9ef 1px,transparent 1px)","18px 18px"],
+    ["#e6f6eb","radial-gradient(#b8dfc5 1px,transparent 1px)","18px 18px"]
+  ];
+
+  cpfBgIndex = (cpfBgIndex + 1) % presets.length;
+
+  club.style.backgroundColor = presets[cpfBgIndex][0];
+  club.style.backgroundImage = presets[cpfBgIndex][1];
+  club.style.backgroundSize = presets[cpfBgIndex][2];
 }
 
 /* CONFETTI */
@@ -704,35 +746,85 @@ function cpfCelebrate() {
 /* COPY LINK */
 function cpfCopyLink(btn) {
   var link = "https://www.chess.com/club/chess-players-fun-club";
+  var old = btn.innerHTML;
 
-  navigator.clipboard.writeText(link).then(function() {
-    var old = btn.innerHTML;
+  function copied() {
     btn.innerHTML = "✔️ COPIED!";
     setTimeout(function() {
       btn.innerHTML = old;
     }, 1600);
-  }).catch(function() {
-    prompt("Copy this club link:", link);
-  });
+  }
+
+  function fallbackCopy() {
+    var area = document.createElement("textarea");
+    area.value = link;
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    area.style.left = "-9999px";
+    document.body.appendChild(area);
+    area.select();
+
+    var success = false;
+    try {
+      success = document.execCommand("copy");
+    } catch(e) {}
+
+    area.remove();
+
+    if (success) {
+      copied();
+    } else {
+      window.prompt("Copy this club link:", link);
+    }
+  }
+
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(link)
+      .then(copied)
+      .catch(fallbackCopy);
+  } else {
+    fallbackCopy();
+  }
 }
 
-/* SCANNER */
+/* SCANNER - PREVENT DUPLICATES */
+var cpfScanTimer = null;
+
 function cpfScan() {
+  var oldScan = document.getElementById("cpf-scanner");
+
+  if (oldScan) oldScan.remove();
+  if (cpfScanTimer) clearInterval(cpfScanTimer);
+
   var scan = document.createElement("div");
   scan.id = "cpf-scanner";
   scan.style.top = "0";
   document.body.appendChild(scan);
 
   var pos = 0;
-  var timer = setInterval(function() {
+
+  cpfScanTimer = setInterval(function() {
     pos += 9;
     scan.style.top = pos + "px";
 
     if (pos > window.innerHeight) {
-      clearInterval(timer);
+      clearInterval(cpfScanTimer);
+      cpfScanTimer = null;
       scan.remove();
     }
   }, 15);
+}
+
+/* SCROLL BUTTONS */
+function cpfScrollTop() {
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function cpfScrollBottom() {
+  window.scrollTo({
+    top:document.documentElement.scrollHeight,
+    behavior:"smooth"
+  });
 }
 
 /* LIVE NEWEST MEMBER */
