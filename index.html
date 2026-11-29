@@ -1,0 +1,286 @@
+<!-- FLOATING TOOLBAR -->
+<div style="position:fixed;bottom:20px;right:20px;display:flex;flex-direction:column;gap:12px;z-index:99999;align-items:center;">
+
+<div id="toolsBtn" class="float-btn" data-tooltip="Utility Menu"
+onclick="const menu=document.getElementById('collapsibleMenu');const isOpen=menu.style.opacity==='1';menu.style.maxHeight=isOpen?'0px':'500px';menu.style.opacity=isOpen?'0':'1';menu.style.pointerEvents=isOpen?'none':'auto';menu.style.padding=isOpen?'0px':'10px';this.style.transform=isOpen?'rotate(0deg)':'rotate(90deg)';this.innerHTML=isOpen?'🛠️':'✖️';"
+style="width:50px;height:50px;background:rgba(30,32,39,.95);backdrop-filter:blur(8px);border:2px solid #363a45;border-radius:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .4s,border-color .3s;box-shadow:0 4px 15px rgba(0,0,0,.6);font-size:1.4em;user-select:none;">
+🛠️
+</div>
+
+<div id="collapsibleMenu" style="display:flex;flex-direction:column;gap:10px;max-height:0;opacity:0;pointer-events:none;transition:all .4s ease;overflow:hidden;background:rgba(15,17,23,.85);padding:0;border-radius:14px;border:1px solid rgba(54,58,69,.5);backdrop-filter:blur(10px);">
+
+<!-- CHANGE BACKGROUND -->
+<div class="float-btn" title="Change Background"
+onclick="const root=document.documentElement;let c=prompt('Enter the background image URL (or leave blank to reset):');if(c!==null){if(c.trim()!==''){root.style.setProperty('--theme-background-override-image','url(\''+c.trim()+'\')');this.innerHTML='🖼️';}else{root.style.setProperty('--theme-background-override-image','none');this.innerHTML='🚫';}}"
+style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363a45;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2em;color:white;">
+🖼️
+</div>
+
+<!-- CELEBRATE -->
+<div class="float-btn" title="Celebrate!"
+onclick="for(let i=0;i<60;i++){let c=document.createElement('div');c.style.cssText='position:fixed;width:8px;height:8px;background:'+['#00a8ff','#fbc531','#4cd137','#8a2be2'][Math.floor(Math.random()*4)]+';top:-10px;left:'+Math.random()*100+'vw;z-index:2147483647;pointer-events:none;border-radius:'+(Math.random()>.5?'50%':'2px')+';transition:transform '+(1+Math.random()*1.5)+'s cubic-bezier(.25,.46,.45,.94),opacity '+(1+Math.random()*1.5)+'s ease-in;';document.body.appendChild(c);setTimeout(()=>{c.style.transform='translateY(110vh) translateX('+(Math.random()*200-100)+'px) rotate('+(Math.random()*720)+'deg)';c.style.opacity='0';},30);setTimeout(()=>c.remove(),2500);}"
+style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363a45;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2em;">
+🎉
+</div>
+
+<!-- COPY LINK -->
+<div class="float-btn" title="Copy Club Link"
+onclick="navigator.clipboard.writeText('https://www.chess.com/club/chess-players-fun-club');let og=this.innerHTML;this.innerHTML='✔️';setTimeout(()=>{this.innerHTML=og;},900);"
+style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363a45;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2em;">
+🔗
+</div>
+
+<!-- SCANNER -->
+<div class="float-btn" title="Scanner"
+onclick="const l=document.getElementById('scanLine')||document.createElement('div');l.id='scanLine';l.style.cssText='position:fixed;top:0;left:0;width:100%;height:4px;background:#00ccff;box-shadow:0 0 15px #00ccff;z-index:999999;transition:none;opacity:1;';document.body.appendChild(l);let y=0,a=setInterval(()=>{y+=15;l.style.top=y+'px';if(y>window.innerHeight){clearInterval(a);l.remove();}},15)"
+style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363a45;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.2em;">
+📡
+</div>
+
+<!-- SCROLL UP -->
+<div class="float-btn" title="Scroll Up"
+onclick="window.scrollTo({top:0,behavior:'smooth'});"
+style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363a45;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+⬆️
+</div>
+
+<!-- SCROLL DOWN -->
+<div class="float-btn" title="Scroll Down"
+onclick="window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});"
+style="width:45px;height:45px;background:rgba(30,32,39,.9);border:1px solid #363a45;border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;">
+⬇️
+</div>
+
+</div>
+</div>
+
+<!-- MAIN CONTAINER -->
+<div style="background-color:#fcfbfe;border:4px dashed #6c5ce7;border-radius:32px;padding:30px;font-family:'Comic Sans MS',sans-serif;max-width:380px;box-shadow:0 10px 25px rgba(108,92,231,.12);margin:20px auto;">
+
+<!-- HEADER -->
+<div style="text-align:center;margin-bottom:25px;">
+<h1 style="color:#2d3436;font-size:26px;margin:0 0 5px;font-weight:bold;">
+🎉 CHESS PLAYERS FUN <img src="/bundles/web/images/icons/smileys/2x/happy.png" title="happy" alt="happy" width="15" height="15"/> CLUB 👑
+</h1>
+<p style="color:#62529c;font-size:13px;margin:0;font-style:italic;">
+The most joyful and energetic chess community on Chess.com!
+</p>
+<span style="color:#6c5ce7;font-size:16px;letter-spacing:4px;display:block;margin-top:5px;">
+⭐ ♟️ ⭐ ♟️ ⭐
+</span>
+</div>
+
+<!-- FUN MOTTO -->
+<div style="background:#fff;border:2px dashed #6c5ce7;border-radius:20px;padding:15px;margin-bottom:20px;text-align:center;">
+<span style="color:#6c5ce7;font-size:11px;font-weight:bold;text-transform:uppercase;letter-spacing:1px;display:block;margin-bottom:4px;">
+🚀 Fun Motto of the Week
+</span>
+<p style="color:#2d3436;font-size:14px;font-weight:bold;margin:0;line-height:1.4;">
+"Play with a smile, learn with a laugh, and checkmate with style!"
+</p>
+</div>
+
+<!-- CLUB CODE -->
+<div style="background:#fff;border:2px solid #f1f2f6;border-radius:20px;padding:18px;margin-bottom:20px;">
+<span style="color:#2d3436;font-size:15px;font-weight:bold;display:block;margin-bottom:10px;">
+📜 The Fun Club Code
+</span>
+
+<div style="display:flex;flex-direction:column;gap:8px;color:#636e72;font-size:13px;line-height:1.4;">
+<div>🎉 <b>1. High Energy &amp; Kindness:</b> We keep the chat lively, fun, and 100% positive. No toxicity tolerated!</div>
+<div>🎉 <b>2. Fair &amp; Square:</b> No engines allowed. We win together and learn together with our own skills.</div>
+<div>🎉 <b>3. Join the Action:</b> Participate in our arena events, multi-club matches, and interactive forums.</div>
+</div>
+</div>
+
+<!-- QUICK LINKS -->
+<div style="background:#2d3436;border:2px solid #2d3436;border-radius:20px;padding:18px;margin-bottom:20px;">
+<h3 style="color:#fff;margin-top:0;margin-bottom:10px;font-size:15px;font-weight:bold;">
+🔗 Quick Links
+</h3>
+
+<ul style="padding-left:20px;margin:0;line-height:1.6;font-size:13px;">
+<li><a href="/club/chess-players-fun-club" style="color:#ff9800;text-decoration:none;font-weight:bold;">Club Home</a></li>
+<li><a href="/club/chess-players-fun-club/news" style="color:#ff9800;text-decoration:none;font-weight:bold;">Announcements</a></li>
+<li><a href="/clubs/forum/chess-players-fun-club" style="color:#ff9800;text-decoration:none;font-weight:bold;">Club Forums</a></li>
+<li><a href="/clubs/members/chess-players-fun-club" style="color:#ff9800;text-decoration:none;font-weight:bold;">Members &amp; Staff</a></li>
+<li><a href="/clubs/matches/chess-players-fun-club" style="color:#ff9800;text-decoration:none;font-weight:bold;">Club Matches</a></li>
+</ul>
+</div>
+
+<!-- EVENTS -->
+<div style="background:#fff;border:2px solid #f1f2f6;border-radius:20px;padding:18px;margin-bottom:20px;">
+<span style="color:#2d3436;font-size:15px;font-weight:bold;display:block;margin-bottom:10px;">
+📅 Upcoming Activities (Events)
+</span>
+</div>
+
+<!-- MILESTONES -->
+<div style="background:#fff;border:2px solid #f1f2f6;border-radius:20px;padding:18px;margin-bottom:20px;">
+<span style="color:#2d3436;font-size:15px;font-weight:bold;display:block;margin-bottom:10px;">
+🎯 Club Growth Milestones
+</span>
+
+<div style="color:#636e72;font-size:13px;line-height:1.4;">
+<div style="margin-bottom:5px;">👥 Fun Members Joined: 54<b>&nbsp;/ 100 Friends</b></div>
+
+<div style="background-color:#f1f2f6;border-radius:10px;height:14px;width:100%;position:relative;overflow:hidden;margin-bottom:12px;">
+<div style="background-color:#6c5ce7;height:100%;width:42%;border-radius:10px;"></div>
+</div>
+
+<div style="margin-bottom:5px;">🏆 Club Rank: <b>Vibrant Tier ⭐</b></div>
+<div>🥊 Active Fun Matches: <b>2 Ongoing</b></div>
+</div>
+</div>
+
+<!-- AUTOMATIC NEW MEMBERS -->
+<div style="background:#fff;border:2px solid #f1f2f6;border-radius:20px;padding:18px;margin-bottom:20px;">
+
+<span style="color:#2d3436;font-size:15px;font-weight:bold;display:block;margin-bottom:6px;">
+👥 Newest Members
+</span>
+
+<div style="font-size:11px;color:#6c5ce7;margin-bottom:12px;">
+Live club member list · Auto-updates every 5 minutes
+</div>
+
+<div id="auto-member-count" style="font-size:13px;font-weight:bold;color:#6c5ce7;margin-bottom:10px;">
+Loading member count...
+</div>
+
+<div id="auto-member-list" style="display:flex;flex-direction:column;gap:8px;color:#636e72;font-size:13px;">
+<div>⏳ Loading members...</div>
+</div>
+
+<div id="auto-member-updated" style="font-size:10px;color:#999;text-align:center;margin-top:12px;">
+Connecting to Chess.com...
+</div>
+
+</div>
+
+<!-- STAFF -->
+<div style="background:#fff;border:2px solid #f1f2f6;border-radius:20px;padding:18px;margin-bottom:5px;">
+<span style="color:#2d3436;font-size:15px;font-weight:bold;display:block;margin-bottom:10px;">
+👑 Fun Captains (Staff)
+</span>
+
+<div style="color:#636e72;font-size:12px;line-height:1.5;">
+<div>⭐ <b>Club Leader:</b> Admin_Name</div>
+<div>⭐ <b>Activity Masters:</b> Moderator_1, Moderator_2</div>
+<div>⭐ <b>Event Coordinator:</b> Helper_Name</div>
+
+<p style="margin:8px 0 0;padding-top:8px;border-top:1px solid #f1f2f6;font-style:italic;color:#6c5ce7;font-size:11px;text-align:center;">
+Have fresh event ideas? DM any of our activity masters!
+</p>
+</div>
+</div>
+
+<!-- FOOTER -->
+<div style="text-align:center;margin-top:25px;">
+<p style="color:#2d3436;font-size:13px;margin:0;font-style:italic;font-weight:bold;">
+Let the games begin! 🎉♟️
+</p>
+</div>
+
+</div>
+
+<!-- AUTOMATIC MEMBER LIST SCRIPT -->
+<script>
+(function () {
+  const clubName = "chess-players-fun-club";
+  const apiUrl = "https://api.chess.com/pub/club/" + clubName + "/members";
+
+  const list = document.getElementById("auto-member-list");
+  const count = document.getElementById("auto-member-count");
+  const updated = document.getElementById("auto-member-updated");
+
+  function formatDate(value) {
+    if (!value) return "";
+
+    // Chess.com joined values are commonly Unix timestamps
+    const date = new Date(Number(value) * 1000);
+
+    if (isNaN(date.getTime())) {
+      return "";
+    }
+
+    return date.toLocaleDateString();
+  }
+
+  async function loadMembers() {
+    try {
+      const response = await fetch(apiUrl);
+
+      if (!response.ok) {
+        throw new Error("API returned " + response.status);
+      }
+
+      const data = await response.json();
+      const members = data.members || [];
+
+      // Sort newest joins first
+      members.sort((a, b) => Number(b.joined || 0) - Number(a.joined || 0));
+
+      count.textContent = "👥 Total Members: " + members.length;
+
+      list.innerHTML = "";
+
+      if (members.length === 0) {
+        list.innerHTML = "<div>No members found.</div>";
+        return;
+      }
+
+      // Show the 10 newest members
+      members.slice(0, 10).forEach(function (member, index) {
+        const username = member.username || "Unknown";
+        const joinedDate = formatDate(member.joined);
+
+        const row = document.createElement("div");
+
+        row.style.cssText =
+          "display:flex;align-items:center;gap:8px;background:#f8f7ff;padding:9px 10px;border-radius:12px;border:1px solid #eee9ff;";
+
+        const number = document.createElement("span");
+        number.textContent = (index + 1) + ".";
+        number.style.cssText = "color:#6c5ce7;font-weight:bold;min-width:18px;";
+
+        const link = document.createElement("a");
+        link.textContent = username;
+        link.href = "https://www.chess.com/member/" + encodeURIComponent(username);
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.style.cssText = "color:#2d3436;font-weight:bold;text-decoration:none;flex:1;";
+
+        const date = document.createElement("span");
+        date.textContent = joinedDate;
+        date.style.cssText = "font-size:10px;color:#999;";
+
+        row.appendChild(number);
+        row.appendChild(link);
+
+        if (joinedDate) {
+          row.appendChild(date);
+        }
+
+        list.appendChild(row);
+      });
+
+      updated.textContent =
+        "✓ Updated " + new Date().toLocaleTimeString();
+
+    } catch (error) {
+      count.textContent = "👥 Member list unavailable";
+      list.innerHTML =
+        "<div style='color:#b94b4b;'>Chess.com did not allow the member list to load. Try refreshing later.</div>";
+
+      updated.textContent = "⚠️ Could not connect to Chess.com";
+      console.error("Chess.com member list error:", error);
+    }
+  }
+
+  loadMembers();
+
+  // Refresh every 5 minutes
+  setInterval(loadMembers, 5 * 60 * 1000);
+})();
+</script>
